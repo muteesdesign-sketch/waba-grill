@@ -44,6 +44,7 @@ export type Offer = {
   multiplier?: number; // points multiplier (multiplier offers)
   category?: string; // menu category id the offer applies to
   productName?: string; // specific product the offer applies to
+  productNames?: string[]; // several specific products the offer applies to
   image?: string;
   badgeImage?: string; // brand-approved graphic badge (overrides the text badge)
   members?: boolean;
@@ -193,6 +194,7 @@ export const offers: Offer[] = [
     cta: "Apply in cart",
     ctaTarget: "cart",
     value: 6.1,
+    productNames: ["Salmon Bowl", "Shrimp Bowl"],
     image: imageForProduct("Salmon Bowl"),
     badgeImage: "/images/badges/bogo50.svg",
   },
@@ -323,17 +325,25 @@ export const rewardMilestones = [
 const categoryOfProduct = (name: string) =>
   menuCategories.find((c) => c.items.some((i) => i.name === name))?.id;
 
-/** Active offer that applies to a given product (by name or its category). */
+/** Active offer that applies to a given product. A product-specific offer wins
+ *  over a category-wide one (e.g. seafood BOGO beats the bowls 2X). */
 export function offerForProduct(name: string): Offer | undefined {
   const cat = categoryOfProduct(name);
-  return offers.find(
-    (o) => o.productName === name || (o.category && o.category === cat),
+  return (
+    offers.find(
+      (o) => o.productName === name || o.productNames?.includes(name),
+    ) || offers.find((o) => o.category && o.category === cat)
   );
 }
 
-/** Short loyalty badge for a product card / PDP (e.g. "50% OFF", "2X", "NEW"). */
+/** Short loyalty badge for a product card / PDP (e.g. "BOGO", "2X", "NEW"). */
 export function badgeForProduct(name: string): string | undefined {
   return offerForProduct(name)?.badge;
+}
+
+/** Brand graphic badge for a product's active offer, if one exists. */
+export function badgeImageForProduct(name: string): string | undefined {
+  return offerForProduct(name)?.badgeImage;
 }
 
 /** Points a customer earns for an order subtotal, honoring active multipliers. */

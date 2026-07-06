@@ -4,7 +4,10 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { MenuItem, MenuOptionGroup } from "@/components/ui/MenuItemCard";
 import { useCart } from "@/components/cart/CartProvider";
-import { offerForProduct } from "@/components/loyalty/loyalty-data";
+import {
+  offerForProduct,
+  badgeImageForProduct,
+} from "@/components/loyalty/loyalty-data";
 
 const TAGS = ["Vegetarian", "Vegan", "Gluten-Free", "Dairy-Free"];
 
@@ -178,6 +181,16 @@ export function ProductModal({
                   <span className="absolute left-4 top-4 rounded-lg bg-ink px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-white">
                     {item.badge}
                   </span>
+                )}
+                {badgeImageForProduct(item.name) && (
+                  <Image
+                    src={badgeImageForProduct(item.name)!}
+                    alt=""
+                    aria-hidden
+                    width={72}
+                    height={72}
+                    className="absolute bottom-3 right-3 h-20 w-auto drop-shadow-md"
+                  />
                 )}
               </div>
               <h2 className="mt-5 font-display text-4xl uppercase leading-none">
