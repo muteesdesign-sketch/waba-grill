@@ -24,7 +24,7 @@ function Logo() {
 
 const links = [
   { label: "Menu", href: "/menu" },
-  { label: "Locations", href: "#" },
+  { label: "Locations", href: "/locations" },
   { label: "Catering", href: "#catering" },
   { label: "Franchising", href: "#" },
   { label: "Rewards", href: "/rewards" },
@@ -165,6 +165,25 @@ export function Nav() {
             )}
           </Link>
 
+          {/* Account (members) */}
+          {loyalty.enrolled && (
+            <Link
+              href="/account"
+              aria-label="My account"
+              className="hidden h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full border border-brand-button text-brand-button transition-colors hover:bg-brand-button hover:text-white lg:flex"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <circle cx="12" cy="8" r="3.2" stroke="currentColor" strokeWidth="1.8" />
+                <path
+                  d="M5 20c0-3.3 3.1-6 7-6s7 2.7 7 6"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </Link>
+          )}
+
           <button
             onClick={() => cart.open()}
             aria-label="Your order"
@@ -226,6 +245,18 @@ export function Nav() {
               <span className="font-display text-sm">
                 {loyalty.activeChallenge.progress}/
                 {loyalty.activeChallenge.target}
+              </span>
+            </Link>
+          )}
+          {loyalty.enrolled && (
+            <Link
+              href="/account"
+              onClick={() => setOpen(false)}
+              className="mb-2 flex items-center justify-between rounded-xl bg-bone px-4 py-3 text-sm font-bold uppercase tracking-wide text-ink"
+            >
+              My Account
+              <span aria-hidden className="text-ink/40">
+                ›
               </span>
             </Link>
           )}
