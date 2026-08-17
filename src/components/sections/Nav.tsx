@@ -25,6 +25,7 @@ function Logo() {
 const links = [
   { label: "Menu", href: "/menu" },
   { label: "Locations", href: "/locations" },
+  { label: "Blog", href: "/blog" },
   { label: "Catering", href: "#catering" },
   { label: "Franchising", href: "#" },
   { label: "Rewards", href: "/rewards" },

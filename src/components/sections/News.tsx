@@ -3,53 +3,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Carousel } from "@/components/ui/Carousel";
+import { posts } from "@/data/blog";
 import { distressStyle } from "@/lib/distress";
 
-type Article = {
-  tag: string;
-  date: string;
-  title: string;
-  blurb: string;
-  image: string;
-};
-
-const articles: Article[] = [
-  {
-    tag: "Community",
-    date: "January 10, 2024",
-    title: "WaBa Cares Donates 10,000 Meals",
-    blurb: "Perfectly portioned over rice & veggies.",
-    image: "/images/news-donation.png",
-  },
-  {
-    tag: "Menu Updates",
-    date: "February 28, 2024",
-    title: "New Plant-Based Options Arrive",
-    blurb: "Plant-forward bowls, big on flavor.",
-    image: "/images/bowl-grilled.png",
-  },
-  {
-    tag: "Community",
-    date: "January 10, 2024",
-    title: "2024 Entrepreneur's Franchise 500®",
-    blurb: "WaBa Grill, Sunny California became home to WaBa Grill.",
-    image: "/images/bowl-chicken.png",
-  },
-  {
-    tag: "Community",
-    date: "January 10, 2024",
-    title: "WaBa Grill Opens Nevada Location",
-    blurb: "The opening marks first of 10 restaurants.",
-    image: "/images/catering-bg.png",
-  },
-  {
-    tag: "Menu Updates",
-    date: "December 15, 2023",
-    title: "Fresh Flavors, Bold New Bowls",
-    blurb: "Our chefs cooked up something special.",
-    image: "/images/bowl-steak.png",
-  },
-];
+const articles = posts.map((post) => ({
+  tag: post.category,
+  date: post.date,
+  title: post.title,
+  blurb: post.excerpt,
+  image: post.image,
+  slug: post.slug,
+}));
 
 function Arrow() {
   return (
@@ -65,10 +29,10 @@ function Arrow() {
   );
 }
 
-function LinkButton({ label }: { label: string }) {
+function LinkButton({ label, href = "/blog" }: { label: string; href?: string }) {
   return (
     <Link
-      href="#"
+      href={href}
       className="inline-flex items-center gap-2 border-b-2 border-brand pb-2 text-base font-bold text-ink"
     >
       {label}
@@ -86,7 +50,7 @@ function Tag({ label }: { label: string }) {
 }
 
 /** Full news card (used in the mobile carousel). */
-function NewsCard({ item }: { item: Article }) {
+function NewsCard({ item }: { item: (typeof articles)[number] }) {
   return (
     <article
       data-card
@@ -105,7 +69,7 @@ function NewsCard({ item }: { item: Article }) {
         </h3>
         <p className="mt-2 text-lg text-ink/80">{item.blurb}</p>
         <div className="mt-5">
-          <LinkButton label="View story" />
+        <LinkButton label="View story" href={`/blog/${item.slug}`} />
         </div>
       </div>
     </article>
@@ -113,7 +77,7 @@ function NewsCard({ item }: { item: Article }) {
 }
 
 /** Compact horizontal card (used in the desktop side list). */
-function SmallCard({ item }: { item: Article }) {
+function SmallCard({ item }: { item: (typeof articles)[number] }) {
   return (
     <article className="flex gap-4 border-b border-black/10 pb-4 last:border-0">
       <div className="relative h-[100px] w-[150px] shrink-0 overflow-hidden rounded-xl">
@@ -127,7 +91,7 @@ function SmallCard({ item }: { item: Article }) {
         <h3 className="mt-1 font-display text-xl uppercase leading-none text-ink">
           {item.title}
         </h3>
-        <Link href="#" className="mt-auto pt-2 text-sm font-semibold text-ink">
+      <Link href={`/blog/${item.slug}`} className="mt-auto pt-2 text-sm font-semibold text-ink">
           View story →
         </Link>
       </div>
@@ -159,7 +123,7 @@ export function News() {
               />
             </h2>
           </div>
-          <LinkButton label="View All News" />
+          <LinkButton label="View All News" href="/blog" />
         </div>
 
         {/* Mobile: carousel of full cards */}
@@ -192,7 +156,7 @@ export function News() {
               </h3>
               <p className="mt-2 text-ink/70">{featured.blurb}</p>
               <div className="mt-4">
-                <LinkButton label="View story" />
+                <LinkButton label="View story" href={`/blog/${featured.slug}`} />
               </div>
             </div>
           </article>
