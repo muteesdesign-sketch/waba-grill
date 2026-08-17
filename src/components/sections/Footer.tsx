@@ -15,6 +15,7 @@ const explore = [
 const hrefFor: Record<string, string> = {
   Menu: "/menu",
   Rewards: "/rewards",
+  News: "/blog",
   "How Rewards Work": "/how-rewards-work",
   "Gift Cards": "/giftcard",
 };
